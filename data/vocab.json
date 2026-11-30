@@ -1,0 +1,200 @@
+{
+  "_comment": "Local keyword vocabulary. Editable by dispatch supervisors. Matching is case-insensitive substring matching on the lowercased transcript. Romanised AND native-script phrases are included because browser speech recognition returns Devanagari/Tamil/Bengali/Gujarati script, while typed input is often romanised. No AI, no keys.",
+  "concepts": {
+    "not_breathing": {
+      "label_en": "not breathing",
+      "phrases": [
+        "saans nahi le raha", "saans nahi aa rahi", "saans nahi le rahi", "saans ruk gayi", "saas nahi le raha",
+        "breath nahi le raha", "not breathing", "isn't breathing", "isnt breathing", "breathing nahi",
+        "swas nahi le raha", "shwas nahi", "sash nahi le raha", "mooch nahi le raha", "dam nahi le raha",
+        "swaas ghet nahi", "swas ghet nahi", "shvaas nahi ghet", "sash nathi leto", "shwas nathi", "saans nathi leto",
+        "nishwas bondho", "shash nichche na", "saans bondho", "moochu vidala", "swasam aagipoyindi", "breathing ledu",
+        "सांस नहीं ले रहा", "साँस नहीं ले रहा", "सांस नहीं ले रही", "सांस नहीं आ रही", "साँस नहीं", "सांस रुक गई", "दम नहीं",
+        "श्वास घेत नाही", "श्वास नाही", "दम नाही", "श्वास बंद",
+        "શ્વાસ નથી લેતો", "શ્વાસ નથી આવતો", "શ્વાસ બંધ", "દમ નથી",
+        "শ্বাস নিচ্ছে না", "শ্বাস নেওয়া বন্ধ", "শ্বাস বন্ধ",
+        "மூச்சு விடவில்லை", "மூச்சு வரவில்லை", "மூச்சு நிற்கிறது"
+      ]
+    },
+    "unconscious": {
+      "label_en": "unconscious",
+      "phrases": [
+        "behosh", "behoshi", "unconscious", "hosh nahi", "hosh me nahi", " faint ", "bheeshudh", "shuddh nahi",
+        "sudh nahi", "besudh", "bheshudh", "ajnana", "ghyayab", "bhan nahi", "bhann nahi", "achetan",
+        "बेहोश", "बेशुद्ध", "होश नहीं", "होश में नहीं", "अचेतन", "बेशुद्धी",
+        "બેભાન", "બેહોશ", "શુદ્ધ નથી", "બેશુદ્ધ",
+        "অচেতন", "জ্ঞান নেই", "বেহুঁশ",
+        "சுயநினைவு இல்லை", "மயக்கம்", "நினைவு இல்லை"
+      ]
+    },
+    "severe_bleeding": {
+      "label_en": "severe bleeding",
+      "phrases": [
+        "khoon bah raha", "khoon beh raha", "khoon nikal raha", "bleeding heavily", "severe bleeding",
+        "bahut khoon", "raktasraav", "lohi vahat", "raktham", "blood loss", "khoon band nahi",
+        "khoon", "sir phat", "sar phata", "sir phata", "khoon se bhara",
+        "खून बह रहा", "खून निकल रहा", "बहुत खून", "खून", "सिर फटा", "सर फटा", "सिर से खून", "खून बह",
+        "रक्त वाहत", "रक्त", "जखमेतून रक्त", "खूप रक्त",
+        "લોહી વહે છે", "લોહી નીકળે છે", "ખૂબ લોહી",
+        "রক্ত পড়ছে", "রক্ত ঝরছে", "অনেক রক্ত",
+        "ரத்தம் வருகிறது", "ரத்தக்கசிவு", "அதிக ரத்தம்"
+      ]
+    },
+    "heart_attack": {
+      "label_en": "heart attack",
+      "phrases": [
+        "dil ka daura", "dil ka doura", "heart attack", "hridayaghat", "hrudayrog", "hrudaya ghat",
+        "दिल का दौरा", "हार्ट अटैक", "दिल का झटका", "हृदयाघात",
+        "हृदयविकाराचा झटका", "हार्ट अटॅक",
+        "હાર્ટ એટેક", "હૃદયરોગ",
+        "হার্ট অ্যাটাক", "হৃদরোগ",
+        "மாரடைப்பு", "இதய வலி"
+      ]
+    },
+    "chest_pain": {
+      "label_en": "chest pain",
+      "phrases": [
+        "seene mein dard", "chhati mein dard", "chest pain", "chhatima dukhavo", "nenj vali", "chest dard",
+        "सीने में दर्द", "छाती में दर्द", "सीना में दर्द", "छाती दुख",
+        "छातीत दुखणे", "छातीत दुखत",
+        "છાતીમાં દુખાવો", "છાતી દુખે",
+        "বুকে ব্যথা", "বুক জ্বালা",
+        "நெஞ்சு வலி", "மார்பு வலி"
+      ]
+    },
+    "seizure": {
+      "label_en": "active seizure",
+      "phrases": [
+        "daura pad raha", "doura pad", "seizure", "mirgi", "aakdi", "jhatke", "jhatka aa raha", "fits",
+        "दौरा पड़ रहा", "दौरा पड़ा", "मिर्गी", "झटके आ रहे", "झटका", "फिट्स",
+        "फिट आला", "झटके येत आहेत",
+        "ફિટ આવે છે", "ઝટકા આવે છે", "મિરગી",
+        "খিঁচুনি", "মৃগী",
+        "வலிப்பு", "பிடிப்பு"
+      ]
+    },
+    "labour_pain": {
+      "label_en": "woman in labour",
+      "phrases": [
+        "labour pain", "delivery hone wali", "prasav", "prasuti", "baccha hone wala", "pregnant",
+        "garbhavati", "delivery pain",
+        "प्रसव", "लेबर पेन", "डिलीवरी", "बच्चा होने वाला", "गर्भवती", "प्रसूति",
+        "प्रसूती", "बाळंत", "गर्भवती",
+        "પ્રસવ", "ડિલિવરી", "ગર્ભવતી", "બાળક થવાનું",
+        "প্রসব", "ডেলিভারি", "গর্ভবতী",
+        "பிரசவம்", "பிரசவ வலி", "கர்ப்பம்"
+      ]
+    },
+    "infant_breathing_trouble": {
+      "label_en": "infant with trouble breathing",
+      "phrases": [
+        "baccha saans nahi", "baby not breathing", "bachcha breath", "infant breathing", "navjaat saans",
+        "बच्चा सांस नहीं", "बच्चे को सांस नहीं", "नवजात", "शिशु सांस",
+        "बाळाला श्वास", "नवजात शिशु",
+        "બાળકને શ્વાસ", "નવજાત",
+        "বাচ্চা শ্বাস", "নবজাতক",
+        "குழந்தை மூச்சு", "கைக்குழந்தை"
+      ]
+    },
+    "breathing_ok": {
+      "label_en": "breathing, awake",
+      "phrases": [
+        "saans le raha hai", "saans le rahi hai", "breathing hai", "hosh me hai", "jaag raha", "bol raha hai",
+        "awake", "conscious", "thik se saans",
+        "सांस ले रहा है", "सांस ले रही है", "होश में है", "जाग रहा है", "बोल रहा है", "सांस चल रही है",
+        "श्वास घेत आहे", "शुद्धीत आहे", "बोलत आहे",
+        "શ્વાસ લે છે", "ભાનમાં છે", "જાગે છે",
+        "শ্বাস নিচ্ছে", "জ্ঞান আছে", "কথা বলছে",
+        "மூச்சு விடுகிறார்", "சுயநினைவில்", "பேசுகிறார்"
+      ]
+    }
+  },
+  "incident_types": {
+    "road accident": [
+      "accident", "takkar", "gadi takrai", "car crash", "bike crash", "takkar ho gayi", "eksident",
+      "sadak hadsa", "road hadsa", "truck ne mara", "bus ne mara", "gaadi ko thok", "gadi ko thok",
+      "दुर्घटना", "एक्सीडेंट", "हादसा", "टक्कर", "गाड़ी को ठोक", "ट्रक ने मारा", "बस ने मारा", "सड़क हादसा",
+      "अपघात", "गाडी आदळली", "ट्रकने मारले",
+      "અકસ્માત", "ટક્કર", "ગાડીને ટક્કર",
+      "দুর্ঘটনা", "ধাক্কা", "গাড়িতে ধাক্কা", "অ্যাক্সিডেন্ট", "এক্সিডেন্ট", "হাদসা",
+      "விபத்து", "மோதல்", "கார் மோதியது"
+    ],
+    "fire": [
+      "aag lag", "fire", "jal raha", "dhuan", "dhuaan", "aag pakad", "aag",
+      "आग लग", "आग", "धुआं", "आग पकड़", "जल रहा",
+      "आग लागली", "आग", "धूर",
+      "આગ લાગી", "આગ", "ધુમાડો",
+      "আগুন লেগেছে", "আগুন", "ধোঁয়া",
+      "தீ பிடித்தது", "தீ", "புகை"
+    ],
+    "cardiac": [
+      "dil ka daura", "heart attack", "seene mein dard", "chest pain", "cardiac",
+      "दिल का दौरा", "हार्ट अटैक", "सीने में दर्द", "छाती में दर्द",
+      "हृदयविकाराचा झटका", "छातीत दुखणे",
+      "હાર્ટ એટેક", "છાતીમાં દુખાવો",
+      "হার্ট অ্যাটাক", "বুকে ব্যথা",
+      "மாரடைப்பு", "நெஞ்சு வலி"
+    ],
+    "fall": [
+      "gir gaya", "gir gayi", "fall", "fisal gaya", "chhat se gira", "seedhi se gira",
+      "गिर गया", "गिर गई", "फिसल गया", "छत से गिरा", "सीढ़ी से गिरा", "गिरा",
+      "पडला", "पडली", "घसरला",
+      "પડી ગયો", "પડી ગઈ", "લપસી ગયો",
+      "পড়ে গেছে", "পড়ে গিয়েছে", "পিছলে গেছে",
+      "விழுந்துவிட்டார்", "விழுந்து விட்டார்", "கீழே விழுந்தார்"
+    ],
+    "burn": [
+      "jal gaya", "burn", "garam tel", "acid", "bijli ka jhatka", "jal gayi",
+      "जल गया", "जल गई", "गरम तेल", "एसिड", "बिजली का झटका", "जला",
+      "भाजला", "भाजली", "गरम तेल",
+      "બળી ગયો", "બળી ગઈ", "ગરમ તેલ",
+      "পুড়ে গেছে", "পুড়ে গিয়েছে", "গরম তেল",
+      "தீக்காயம்", "காய்ந்து விட்டது", "சுட்டு விட்டது"
+    ],
+    "labour": [
+      "labour pain", "delivery", "prasav", "pregnant",
+      "प्रसव", "लेबर पेन", "डिलीवरी", "गर्भवती",
+      "प्रसूती", "बाळंत", "गर्भवती",
+      "પ્રસવ", "ડિલિવરી", "ગર્ભવતી",
+      "প্রসব", "ডেলিভারি", "গর্ভবতী",
+      "பிரசவம்", "பிரசவ வலி"
+    ],
+    "assault": [
+      "mara", "maar peet", "chaku mara", "goli", "hamla", "assault", "fight", "jhagda", "stabbed", "shot",
+      "मार पीट", "चाकू मारा", "गोली", "हमला", "झगड़ा", "मारा",
+      "मारहाण", "चाकू", "गोळी", "हल्ला",
+      "મારપીટ", "ચાકુ", "ગોળી", "હુમલો",
+      "মারধর", "ছুরি", "গুলি", "হামলা",
+      "தாக்குதல்", "கத்தி", "துப்பாக்கி"
+    ]
+  },
+  "numbers": {
+    "1": ["ek", "one", "ek jan", "okati", "ondru", "ekta", "एक", "एक जन", "एक व्यक्ति", "એક", "এক", "ஒருவர்"],
+    "2": ["do", "two", "don", "rendu", "irandu", "dui", "दो", "दोन", "બે", "দুই", "இரண்டு"],
+    "3": ["3", "teen", "three", "tin", "moonu", "tinjan", "तीन", "तीन जन", "ત્રણ", "তিন", "மூன்று"],
+    "4": ["4", "chaar", "char", "four", "naalu", "nalugu", "nangu", "charjan", "चार", "चार लोग", "ચાર", "চার", "நான்கு", "நாலு"],
+    "5": ["5", "paanch", "five", "pach", "aidu", "ayidu", "पांच", "पाच", "પાંચ", "পাঁচ", "ஐந்து"],
+    "6": ["6", "chhah", "six", "saha", "aaru", "छह", "सहा", "છ", "ছয়", "ஆறு"],
+    "7": ["7", "saat", "seven", "saath", "elu", "edu", "सात", "સાત", "সাত", "ஏழு"],
+    "8": ["8", "aath", "eight", "aat", "entu", "enimidi", "आठ", "આઠ", "আট", "எட்டு"],
+    "9": ["9", "nau", "nine", "nav", "onbathu", "tommidi", "नौ", "नऊ", "નવ", "নয়", "ஒன்பது"],
+    "10": ["10", "das", "ten", "daha", "pathu", "padi", "दस", "दहा", "દસ", "দশ", "பத்து"]
+  },
+  "location_cues": {
+    "postpositions": ["pe", "par", "per", "mein", "me", "near", "nearby", "at", "paas", "ke paas", "ke saamne", "opposite", "behind", "aage", "peeche", "पर", "पे", "में", "के पास", "ના", "માં", "ખાતે", "এ", "இல்"],
+    "landmarks": [
+      "flyover", "hospital", "station", "road", "highway", "nagar", "chowk", "market", "bazaar", "school",
+      "college", "mandir", "masjid", "bridge", "pul", "gali", "sector", "stop", "depot", "mall", "theatre",
+      "cinema", "park", "garden", "circle", "signal", "gaon", "sheher", "colony", "society", "apartment",
+      "flat", "dhaba", "petrol pump", "temple", "mosque", "junction",
+      "फ्लाईओवर", "अस्पताल", "स्टेशन", "सड़क", "हाईवे", "नगर", "चौक", "बाजार", "स्कूल", "कॉलेज", "मंदिर",
+      "मस्जिद", "पुल", "गली", "सेक्टर", "मॉल", "पार्क", "सिग्नल", "गांव", "शहर", "कॉलोनी", "सोसायटी",
+      "अपार्टमेंट", "ढाबा", "पेट्रोल पंप", "मंदिर", "जंक्शन", "मार्ग",
+      "फ्लायओव्हर", "रुग्णालय", "स्टेशन", "रस्ता", "महामार्ग", "चौक", "बाजार", "शाळा", "मंदिर", "पूल",
+      "ફ્લાયઓવર", "હોસ્પિટલ", "સ્ટેશન", "રોડ", "હાઈવે", "ચોક", "બજાર", "શાળા", "મંદિર", "પુલ",
+      "ফ্লাইওভার", "হাসপাতাল", "স্টেশন", "রাস্তা", "হাইওয়ে", "বাজার", "স্কুল", "মন্দির", "সেতু",
+      "மேம்பாலம்", "மருத்துவமனை", "நிலையம்", "சாலை", "நெடுஞ்சாலை", "சந்தை", "பள்ளி", "கோவில்", "பாலம்"
+    ]
+  },
+  "low_confidence_markers": ["shayad", "maybe", "lagta hai", "pata nahi", "confused", "sorry", "repeat", "शायद", "पता नहीं", "કદાચ", "হয়তো", "ஒருவேளை"]
+}

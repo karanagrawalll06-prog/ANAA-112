@@ -1,0 +1,13 @@
+{
+  "_comment": "Plain-data triage rules. Evaluated top to bottom, first match wins. Never use AI here.",
+  "rules": [
+    { "id": "R1-critical", "when": "not_breathing OR unconscious OR severe_bleeding OR seizure OR (heart_attack AND chest_pain)", "priority": 1, "ambulance": "ALS", "label": "not breathing = Priority 1", "note": "Advanced life support ambulance." },
+    { "id": "R2-labour", "when": "labour", "priority": 1, "ambulance": "ALS", "label": "labour = Priority 1", "note": "Maternity or neonatal capable ambulance." },
+    { "id": "R3-infant", "when": "infant_breathing_trouble", "priority": 1, "ambulance": "ALS", "label": "infant breathing trouble = Priority 1", "note": "Maternity or neonatal capable ambulance." },
+    { "id": "R4-mass-casualty", "when": "road accident AND victims >= 3", "priority": 1, "ambulance": "ALSx2", "label": "road accident 3+ victims = Priority 1", "note": "Send 2 ambulances. Alert police." },
+    { "id": "R5-fall-burn-stable", "when": "(fall OR burn) AND breathing_ok", "priority": 2, "ambulance": "BLS", "label": "fall/burn, awake and breathing = Priority 2", "note": "Basic ambulance." },
+    { "id": "R6-fire", "when": "fire", "priority": 2, "ambulance": "BLS+Fire", "label": "fire = Priority 2 + Fire Service", "note": "Suggest Fire Service alongside ambulance." },
+    { "id": "R7-assault", "when": "assault", "priority": 2, "ambulance": "BLS+Police", "label": "assault = Priority 2 + Police", "note": "Suggest Police alongside ambulance." },
+    { "id": "R8-default", "when": "anything unclear", "priority": 3, "ambulance": "ASK", "label": "unclear = Priority 3", "note": "Ask more questions." }
+  ]
+}

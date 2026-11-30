@@ -1,0 +1,15 @@
+{
+  "_comment": "10 fictional sample ambulances around Mumbai. Labelled Sample units. Real dispatch would replace this with a live fleet feed.",
+  "units": [
+    { "id": "AMB-01", "name": "Sample Unit AMB-01 (Andheri)", "type": "ALS", "lat": 19.1136, "lng": 72.8697 },
+    { "id": "AMB-02", "name": "Sample Unit AMB-02 (Bandra)", "type": "BLS", "lat": 19.0596, "lng": 72.8295 },
+    { "id": "AMB-03", "name": "Sample Unit AMB-03 (Juhu)", "type": "ALS", "lat": 19.1075, "lng": 72.8263 },
+    { "id": "AMB-04", "name": "Sample Unit AMB-04 (Powai)", "type": "BLS", "lat": 19.1176, "lng": 72.906 },
+    { "id": "AMB-05", "name": "Sample Unit AMB-05 (Dadar)", "type": "ALS", "lat": 19.0178, "lng": 72.8478 },
+    { "id": "AMB-06", "name": "Sample Unit AMB-06 (Thane West)", "type": "BLS", "lat": 19.2183, "lng": 72.9781 },
+    { "id": "AMB-07", "name": "Sample Unit AMB-07 (Borivali)", "type": "ALS", "lat": 19.23, "lng": 72.8567 },
+    { "id": "AMB-08", "name": "Sample Unit AMB-08 (Colaba)", "type": "BLS", "lat": 18.9067, "lng": 72.8147 },
+    { "id": "AMB-09", "name": "Sample Unit AMB-09 (Kurla)", "type": "ALS", "lat": 19.0728, "lng": 72.8826 },
+    { "id": "AMB-10", "name": "Sample Unit AMB-10 (Malad)", "type": "BLS", "lat": 19.1862, "lng": 72.8484 }
+  ]
+}

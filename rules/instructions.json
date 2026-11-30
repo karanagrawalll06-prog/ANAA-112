@@ -1,0 +1,20 @@
+{
+  "_comment": "Fixed safety lines spoken by ANAA while waiting. Fixed text only, never generated.",
+  "greeting": "112 emergency. Please tell me what happened. Where are you?",
+  "readback_template": "I understood: {summary}. Help is being arranged. Stay on the line. Is this correct?",
+  "confirm_yes": "Thank you. Those details are confirmed. Stay on the line, help is being arranged.",
+  "low_audio": "I can't hear you clearly. Please speak slowly, and move somewhere quieter if you can.",
+  "silence_1": "Are you still there? Please say something.",
+  "voice_down": "I'm having trouble hearing you. A dispatcher will help.",
+  "language_ask": "Hindi ya English? Hindi or English?",
+  "safety_lines": {
+    "not_breathing": "Lay the person flat on their back. Stay on the line. Help is coming.",
+    "unconscious": "Do not move the person unless in danger. Keep them on their side if breathing. Help is coming.",
+    "severe_bleeding": "Press a clean cloth firmly on the wound. Do not remove it. Help is coming.",
+    "heart_attack": "Keep the person sitting and resting. Do not let them walk. Help is coming.",
+    "seizure": "Do not hold the person down. Move sharp objects away. Help is coming.",
+    "fire": "Leave the building now. Do not go back inside. Help is coming.",
+    "labour": "Keep the mother lying on her left side. Keep her warm. Help is coming.",
+    "default": "Stay with the person. Keep them calm and still. Help is being arranged."
+  }
+}

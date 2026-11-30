@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANAA — Caller (Prototype)</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+  <div class="banner">Prototype. Not connected to real emergency services. Do not use in a real emergency.</div>
+  <header class="hdr">
+    <div class="brand">
+      <svg width="36" height="32" viewBox="0 0 38 34" aria-hidden="true">
+        <polyline points="1,17 7,17 10,8 14,27 18,12 21,20 24,17 37,17" fill="none" stroke="#c1121f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><div class="brand-name">ANAA</div><div class="brand-sub">Andaz Apna Apna</div></div>
+    </div>
+    <div class="hdr-title">Caller</div>
+    <div class="hdr-spacer"></div>
+    <div class="hdr-right">
+      <span class="live-pill"><span class="live-dot"></span>Practice line</span>
+      <span class="hdr-sep"></span>
+      <a href="/console">Console</a><a href="/caller" class="active">Caller</a><a href="/log">Log</a>
+    </div>
+  </header>
+  <div class="callbar"><span>📞 Caller page — browser voice, no phone line connected</span><span class="cbtimer" id="timer">00:00</span></div>
+
+  <div class="caller-wrap">
+    <div class="card">
+      <h2>Talk to ANAA</h2>
+      <div id="ana-line" class="small" style="min-height:38px;font-weight:600">…</div>
+      <div class="tiny" id="tts-note"></div>
+      <div class="tiny" id="ask" style="margin-top:4px"></div>
+      <div class="langbtns" id="langbtns"></div>
+      <div style="text-align:center;margin:12px 0 8px">
+        <button class="mic" id="mic">🎤<br><span style="font-size:12px">Speak</span></button>
+      </div>
+      <div class="tiny" id="mic-note"></div>
+      <div class="tiny" style="margin-top:6px">Audio level <progress id="meter" class="progress" value="0" max="100"></progress></div>
+      <div class="tiny" id="silent-note"></div>
+      <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+        <button class="btn" id="yes">✓ Yes, correct</button>
+        <button class="btn" id="correct">No — correct it</button>
+        <button class="btn" id="mute">Mute ANAA</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Type instead (always works)</h2>
+      <div class="tiny" style="margin-bottom:6px">Mixing languages in one sentence is fine.</div>
+      <textarea id="typed" rows="3" placeholder="Andheri flyover pe accident ho gaya, do log hain, ek behosh hai aur saans nahi le raha."></textarea>
+      <div style="display:flex;gap:8px;margin-top:7px;align-items:center">
+        <button class="btn primary" id="send">Send to dispatcher</button>
+        <span class="tiny" id="send-note"></span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <h2>What ANAA will do</h2>
+      <div class="small">ANAA writes down what you say and suggests a priority to the dispatcher. It never sends an ambulance on its own. A human dispatcher checks and presses the button. If something is not connected, it says so.</div>
+    </div>
+  </div>
+</div>
+<script src="/js/services/stt.js"></script>
+<script src="/js/services/tts.js"></script>
+<script src="/js/services/translation.js"></script>
+<script src="/js/services/extraction.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/caller.js"></script>
+</body>
+</html>

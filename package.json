@@ -1,0 +1,16 @@
+{
+  "name": "anaa-dispatcher",
+  "version": "1.0.0",
+  "description": "ANAA (Andaz Apna Apna) - open-source co-pilot for 112 emergency call-takers. Prototype only.",
+  "license": "Apache-2.0",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test tests/extraction.test.js",
+    "check:integrations": "node scripts/integration-check.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0"
+  }
+}

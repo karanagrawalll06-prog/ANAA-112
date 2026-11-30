@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANAA — Emergency Dispatch Console (Prototype)</title>
+<link rel="stylesheet" href="/css/app.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div class="app">
+  <div class="banner">Prototype. Not connected to real emergency services. Do not use in a real emergency.</div>
+
+  <header class="hdr">
+    <div class="brand">
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true">
+        <polyline points="1,17 7,17 10,8 14,27 18,12 21,20 24,17 37,17"
+                  fill="none" stroke="#c1121f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <div class="brand-name">ANAA</div>
+        <div class="brand-sub">Andaz Apna Apna</div>
+      </div>
+    </div>
+    <div class="hdr-title">Emergency Dispatch Console</div>
+    <div class="hdr-spacer"></div>
+    <div class="hdr-right">
+      <span class="live-pill"><span class="live-dot"></span>Live Operations</span>
+      <span class="hdr-sep"></span>
+      <span>🎧 Operator: D-417</span>
+      <span class="hdr-sep"></span>
+      <span id="clock">--:--:-- IST</span>
+      <span class="hdr-sep"></span>
+      <a href="/console" class="active">Console</a>
+      <a href="/caller">Caller</a>
+      <a href="/log">Log</a>
+    </div>
+  </header>
+
+  <div class="callbar">
+    <span>📞 Live Call · In Progress</span>
+    <span class="cbtimer" id="calltimer">00:00</span>
+    <span class="sig" title="Browser voice link (simulated line)"><i></i><i></i><i></i><i></i></span>
+  </div>
+
+  <main class="grid">
+    <!-- LEFT: transcript -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">💬 Live Transcript</div>
+        <span class="chip-status" id="statusChip">In Progress</span>
+      </div>
+      <div class="panel-body left-body">
+        <div class="tabs">
+          <button class="active" data-tab="transcript">Live Transcript</button>
+          <button data-tab="audio">Audio</button>
+          <button data-tab="context">Call Context</button>
+        </div>
+
+        <div id="tab-transcript" class="left-tab">
+          <div class="left-top">
+            <div class="selectrow">
+              <label>Caller language <select id="callerlang" disabled></select></label>
+              <label>Translate to <select id="translateSel"></select></label>
+            </div>
+
+            <div id="breathAlert" class="alert alert-red" style="display:none">⚠️ CALLER REPORTS: NOT BREATHING</div>
+            <div id="audioAlert" class="alert alert-amber" style="display:none">🎙️ AUDIO QUALITY LOW — ASK TO REPEAT</div>
+
+            <div class="stats">
+              <span class="stat">Speech confidence <b id="speechConf">—</b></span>
+              <span class="stat">Words captured <b id="wordsStat">0</b></span>
+              <span class="stat">Line <b id="lineStat">—</b></span>
+            </div>
+          </div>
+
+          <div class="txscroll" id="txscroll">
+            <div id="transcript"></div>
+            <div id="anaBlock"></div>
+          </div>
+
+          <div class="listenbar">
+            <span id="listenState" class="on">🎤 Not listening</span>
+            <span class="bars paused" id="listenBars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span style="margin-left:auto" class="tiny">Overall confidence <b id="liveConf">—</b></span>
+          </div>
+        </div>
+
+        <div id="tab-audio" class="left-tab altpane" style="display:none">
+          <div class="card" style="margin:0 0 7px;padding:8px 10px">
+            <div class="flabel">Microphone input level</div>
+            <progress id="audioMeter" class="progress" value="0" max="100" style="margin-top:4px"></progress>
+            <div class="tiny" id="audioMeterText">No microphone open — typed mode.</div>
+          </div>
+          <div class="stats">
+            <span class="stat">Overall speech confidence <b id="audioConf">—</b></span>
+            <span class="stat">Last 3 words <b id="audioLast3">—</b></span>
+          </div>
+          <div id="audioLowBadge" class="alert alert-amber" style="display:none">🎙️ AUDIO QUALITY LOW — recognition confidence below 0.6 for three words in a row. Ask the caller to repeat, slowly.</div>
+          <div class="tiny" style="margin-top:6px">
+            The level comes from the caller page's own microphone analyser. Only this number is sent to the server — audio never leaves the browser.
+            Speech-to-text is the browser's built-in engine. Cloud audio is not connected.
+          </div>
+          <div class="tiny" style="margin-top:6px" id="audioSilence"></div>
+        </div>
+
+        <div id="tab-context" class="left-tab altpane" style="display:none">
+          <div id="ctxList"></div>
+          <div class="tiny" id="ctxSafety" style="margin-top:6px"></div>
+        </div>
+      </div>
+      <div class="footrow">
+        <button class="btn" id="takeover-btn">☎ Take Over Call</button>
+        <button class="btn" id="safety-btn">Safety lines: ON</button>
+        <button class="btn" id="reset-btn" style="margin-left:auto">Delete call data</button>
+      </div>
+    </section>
+
+    <!-- MIDDLE: incident form -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">📋 Incident Details <span class="panel-note">(auto-filled by ANAA)</span></div>
+        <span class="chip-status" id="formChip">In Progress</span>
+      </div>
+      <div class="panel-body">
+        <div class="hintline" title="Review, verify and edit. Colour shows ANAA's confidence; the number is always shown too.">ℹ️ Review and edit. Colour + number show confidence.</div>
+        <div id="form"></div>
+        <div class="notestext" id="notes"></div>
+      </div>
+    </section>
+
+    <!-- RIGHT: suggested response -->
+    <section class="panel">
+      <div class="panel-head">
+        <div class="panel-title">🚨 ANAA — Suggested Response</div>
+      </div>
+      <div class="panel-body">
+        <div id="silentBar" class="silentbar" style="display:none">Silent call. Take over.</div>
+        <div id="prankBar" class="prankbar" style="display:none"></div>
+
+        <div id="priorityBanner"></div>
+        <div id="verify" class="verifybox"></div>
+        <div id="checklist" class="checklist"></div>
+
+        <div class="mapwrap">
+          <div id="map"></div>
+          <div class="mapchips" id="mapChips"></div>
+        </div>
+
+        <div class="units" id="units"></div>
+
+        <button class="dispatch-btn" id="dispatch" disabled>
+          <span style="font-size:26px">🚑</span>
+          <span><span class="dt">Confirm and Dispatch</span><br><span class="ds" id="dispatchSub">Waiting for details</span></span>
+          <span class="arrow">→</span>
+        </button>
+        <div class="disphint" id="disp-hint">Disabled until incident type, priority and a location exist.</div>
+
+        <div class="handoff" id="handoff"></div>
+
+        <details class="more">
+          <summary>More — connections, external teams, telephony</summary>
+          <div class="morebody">
+            <div class="tiny" style="margin:4px 0 6px">Everything here is off unless you set a key in <code>.env</code>. Use “Test” to check a configured service.</div>
+            <div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+              <button class="btn sm" id="config-btn">Check configuration</button>
+              <button class="btn sm" id="models-btn">List Gemini models</button>
+              <span class="tiny" id="config-summary"></span>
+            </div>
+            <div class="tiny" id="configOut" style="display:none;margin-bottom:6px"></div>
+            <div class="tiny" id="modelsOut" style="display:none;margin-bottom:6px"></div>
+            <div id="more-list"></div>
+            <div style="display:flex;gap:10px;margin-top:7px;flex-wrap:wrap" class="tiny">
+              <label><input type="checkbox" disabled> Police</label>
+              <label><input type="checkbox" disabled> Fire Services</label>
+              <label><input type="checkbox" disabled> Trauma / Hospital</label>
+              <span>— external teams not connected</span>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="/js/services/stt.js"></script>
+<script src="/js/services/tts.js"></script>
+<script src="/js/services/translation.js"></script>
+<script src="/js/services/extraction.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/console.js"></script>
+</body>
+</html>

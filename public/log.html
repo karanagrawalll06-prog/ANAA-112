@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ANAA — Call & Decision Log (Prototype)</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="app">
+  <div class="banner">Prototype. Not connected to real emergency services. Do not use in a real emergency.</div>
+  <header class="hdr">
+    <div class="brand">
+      <svg width="36" height="32" viewBox="0 0 38 34" aria-hidden="true">
+        <polyline points="1,17 7,17 10,8 14,27 18,12 21,20 24,17 37,17" fill="none" stroke="#c1121f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div><div class="brand-name">ANAA</div><div class="brand-sub">Andaz Apna Apna</div></div>
+    </div>
+    <div class="hdr-title">Call &amp; Decision Log</div>
+    <div class="hdr-spacer"></div>
+    <div class="hdr-right">
+      <span class="live-pill"><span class="live-dot"></span>Audit trail</span>
+      <span class="hdr-sep"></span>
+      <a href="/console">Console</a><a href="/caller">Caller</a><a href="/log" class="active">Log</a>
+    </div>
+  </header>
+  <div class="callbar"><span>📜 Every call, edit and decision — who, when, old value, new value</span>
+    <span style="margin-left:auto"><button class="btn sm" id="reset">Delete call data</button></span></div>
+  <div class="logwrap">
+    <div class="card" style="padding:0;overflow:auto;max-height:100%">
+      <table class="log-table">
+        <thead><tr><th>Time</th><th>Who</th><th>Event</th><th>Detail</th><th>Old</th><th>New</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/log.js"></script>
+</body>
+</html>
