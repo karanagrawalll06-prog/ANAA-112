@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ANAA — Emergency Dispatch Console (Prototype)</title>
+<title>ANAA — Dispatch console (Prototype)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/css/app.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -23,12 +25,12 @@
         <div class="brand-sub">Andaz Apna Apna</div>
       </div>
     </div>
-    <div class="hdr-title">Emergency Dispatch Console</div>
+    <div class="hdr-title">Dispatch console</div>
     <div class="hdr-spacer"></div>
     <div class="hdr-right">
       <span class="live-pill"><span class="live-dot"></span>Live Operations</span>
       <span class="hdr-sep"></span>
-      <span>🎧 Operator: D-417</span>
+      <span>Operator D-417</span>
       <span class="hdr-sep"></span>
       <span id="clock">--:--:-- IST</span>
       <span class="hdr-sep"></span>
@@ -39,7 +41,7 @@
   </header>
 
   <div class="callbar">
-    <span>📞 Live Call · In Progress</span>
+    <span>Live call · in progress</span>
     <span class="cbtimer" id="calltimer">00:00</span>
     <span class="sig" title="Browser voice link (simulated line)"><i></i><i></i><i></i><i></i></span>
   </div>
@@ -48,7 +50,7 @@
     <!-- LEFT: transcript -->
     <section class="panel">
       <div class="panel-head">
-        <div class="panel-title">💬 Live Transcript</div>
+        <div class="panel-title">Transcript</div>
         <span class="chip-status" id="statusChip">In Progress</span>
       </div>
       <div class="panel-body left-body">
@@ -65,8 +67,8 @@
               <label>Translate to <select id="translateSel"></select></label>
             </div>
 
-            <div id="breathAlert" class="alert alert-red" style="display:none">⚠️ CALLER REPORTS: NOT BREATHING</div>
-            <div id="audioAlert" class="alert alert-amber" style="display:none">🎙️ AUDIO QUALITY LOW — ASK TO REPEAT</div>
+            <div id="breathAlert" class="alert alert-red" style="display:none">CALLER REPORTS: NOT BREATHING</div>
+            <div id="audioAlert" class="alert alert-amber" style="display:none">AUDIO QUALITY LOW — ASK TO REPEAT</div>
 
             <div class="stats">
               <span class="stat">Speech confidence <b id="speechConf">—</b></span>
@@ -81,7 +83,7 @@
           </div>
 
           <div class="listenbar">
-            <span id="listenState" class="on">🎤 Not listening</span>
+            <span id="listenState" class="on">Not listening</span>
             <span class="bars paused" id="listenBars"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span style="margin-left:auto" class="tiny">Overall confidence <b id="liveConf">—</b></span>
           </div>
@@ -97,7 +99,7 @@
             <span class="stat">Overall speech confidence <b id="audioConf">—</b></span>
             <span class="stat">Last 3 words <b id="audioLast3">—</b></span>
           </div>
-          <div id="audioLowBadge" class="alert alert-amber" style="display:none">🎙️ AUDIO QUALITY LOW — recognition confidence below 0.6 for three words in a row. Ask the caller to repeat, slowly.</div>
+          <div id="audioLowBadge" class="alert alert-amber" style="display:none">AUDIO QUALITY LOW — recognition confidence below 0.6 for three words in a row. Ask the caller to repeat, slowly.</div>
           <div class="tiny" style="margin-top:6px">
             The level comes from the caller page's own microphone analyser. Only this number is sent to the server — audio never leaves the browser.
             Speech-to-text is the browser's built-in engine. Cloud audio is not connected.
@@ -111,7 +113,7 @@
         </div>
       </div>
       <div class="footrow">
-        <button class="btn" id="takeover-btn">☎ Take Over Call</button>
+        <button class="btn" id="takeover-btn">Take over call</button>
         <button class="btn" id="safety-btn">Safety lines: ON</button>
         <button class="btn" id="reset-btn" style="margin-left:auto">Delete call data</button>
       </div>
@@ -120,11 +122,11 @@
     <!-- MIDDLE: incident form -->
     <section class="panel">
       <div class="panel-head">
-        <div class="panel-title">📋 Incident Details <span class="panel-note">(auto-filled by ANAA)</span></div>
+        <div class="panel-title">Incident <span class="panel-note">auto-filled · edit to override</span></div>
         <span class="chip-status" id="formChip">In Progress</span>
       </div>
       <div class="panel-body">
-        <div class="hintline" title="Review, verify and edit. Colour shows ANAA's confidence; the number is always shown too.">ℹ️ Review and edit. Colour + number show confidence.</div>
+        <div class="hintline" title="Review, verify and edit. Colour shows ANAA's confidence; the number is always shown too.">Edits always win over ANAA. The number shows confidence.</div>
         <div id="form"></div>
         <div class="notestext" id="notes"></div>
       </div>
@@ -133,7 +135,7 @@
     <!-- RIGHT: suggested response -->
     <section class="panel">
       <div class="panel-head">
-        <div class="panel-title">🚨 ANAA — Suggested Response</div>
+        <div class="panel-title">Suggested response</div>
       </div>
       <div class="panel-body">
         <div id="silentBar" class="silentbar" style="display:none">Silent call. Take over.</div>

@@ -33,7 +33,9 @@ function broadcast(wss, msg) {
 }
 
 function fullPayload() {
-  const st = S.getState();
+  // The event log grows all call and only /log reads it (via /api/log), so keep it
+  // out of the payload broadcast on every change.
+  const { events, ...st } = S.getState();
   return {
     type: "state",
     state: st,
@@ -68,15 +70,14 @@ async function enrich(app, sentence) {
   }
 }
 
+// Translate every line in parallel and broadcast once, not once per line.
 async function retranslateAll(app) {
   const st = S.getState();
-  for (const s of st.transcript.filter((x) => x.final)) {
-    try {
-      const tr = await translation.translate(s.text, s.lang, st.translateTarget);
-      S.setTranslation(s.id, tr);
-      push(app, fullPayload());
-    } catch (e) { /* keep going */ }
-  }
+  await Promise.all(st.transcript.filter((x) => x.final).map(async (s) => {
+    try { S.setTranslation(s.id, await translation.translate(s.text, s.lang, st.translateTarget)); }
+    catch (e) { /* keep going */ }
+  }));
+  push(app, fullPayload());
 }
 
 // ---- API ----

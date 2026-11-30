@@ -4,9 +4,12 @@ const path = require("path");
 
 const VOCAB_PATH = path.join(__dirname, "..", "..", "data", "vocab.json");
 
+// Parsed once: vocab.json ships inside the image and is read-only at runtime.
+let VOCAB = null;
 function loadVocab() {
+  if (VOCAB) return VOCAB;
   try {
-    return JSON.parse(fs.readFileSync(VOCAB_PATH, "utf8"));
+    return (VOCAB = JSON.parse(fs.readFileSync(VOCAB_PATH, "utf8")));
   } catch (e) {
     return { concepts: {}, incident_types: {}, numbers: {}, location_cues: { postpositions: [], landmarks: [] } };
   }
@@ -16,16 +19,34 @@ function norm(s) {
   return (s || "").toLowerCase();
 }
 
-// Split into word tokens with a naive confidence: words matching vocab exactly get
-// higher confidence; very short/unusual tokens get lower. Deterministic, explainable.
-function scoreWords(text, vocab) {
-  const raw = String(text || "").split(/\s+/).filter(Boolean);
+// Lookup sets and number regexes depend only on the vocab, so build them once per vocab.
+const derivedCache = new WeakMap();
+function derived(vocab) {
+  let d = derivedCache.get(vocab);
+  if (d) return d;
   const allPhrases = new Set();
   Object.values(vocab.concepts || {}).forEach((c) => (c.phrases || []).forEach((p) => p.split(/\s+/).forEach((w) => allPhrases.add(norm(w)))));
   Object.values(vocab.incident_types || {}).forEach((arr) => arr.forEach((p) => p.split(/\s+/).forEach((w) => allPhrases.add(norm(w)))));
   const numWords = new Set();
   Object.values(vocab.numbers || {}).forEach((arr) => arr.forEach((w) => numWords.add(norm(w))));
   const markers = new Set((vocab.low_confidence_markers || []).map(norm));
+  const numRes = [];
+  for (const [num, words] of Object.entries(vocab.numbers || {})) {
+    for (const w of words) {
+      if (/^\d+$/.test(w)) continue; // digits are handled separately
+      numRes.push({ value: parseInt(num, 10), token: w, re: new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${escapeRe(norm(w))}([^\\p{L}\\p{M}\\p{N}]|$)`, "u") });
+    }
+  }
+  d = { allPhrases, numWords, markers, numRes };
+  derivedCache.set(vocab, d);
+  return d;
+}
+
+// Split into word tokens with a naive confidence: words matching vocab exactly get
+// higher confidence; very short/unusual tokens get lower. Deterministic, explainable.
+function scoreWords(text, vocab) {
+  const raw = String(text || "").split(/\s+/).filter(Boolean);
+  const { allPhrases, numWords, markers } = derived(vocab);
   const native = /[\u0900-\u097F\u0A80-\u0AFF\u0A00-\u0A7F\u0980-\u09FF\u0B80-\u0BFF]/;
   return raw.map((w) => {
     const lw = norm(w.replace(/[.,!?;:()"']/g, ""));
@@ -59,14 +80,10 @@ function detectNumbers(text, vocab) {
     const n = parseInt(m[1], 10);
     if (n >= 1 && n <= 30) found.push({ value: n, token: m[1], conf: 0.9 });
   }
-  for (const [num, words] of Object.entries(vocab.numbers || {})) {
-    for (const w of words) {
-      if (/^\d+$/.test(w)) continue; // digits already handled above
-      const re = new RegExp(`(^|[^\\p{L}\\p{M}\\p{N}])${escapeRe(norm(w))}([^\\p{L}\\p{M}\\p{N}]|$)`, "u");
-      if (re.test(h)) {
-        const conf = norm(w) === "do" || norm(w) === "char" || norm(w) === "chaar" ? 0.65 : 0.85;
-        found.push({ value: parseInt(num, 10), token: w, conf });
-      }
+  for (const { value, token: w, re } of derived(vocab).numRes) {
+    if (re.test(h)) {
+      const conf = norm(w) === "do" || norm(w) === "char" || norm(w) === "chaar" ? 0.65 : 0.85;
+      found.push({ value, token: w, conf });
     }
   }
   // Dedupe by value, keeping the most confident reading. Prevents "char" +

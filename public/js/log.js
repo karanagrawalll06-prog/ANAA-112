@@ -13,7 +13,9 @@ window.addEventListener("DOMContentLoaded", async () => {
     }
   }
   await load();
-  ANAA.connect(() => load());
+  // Coalesce bursts of state pushes (e.g. live speech) into one log refetch.
+  let pending = null;
+  ANAA.connect(() => { clearTimeout(pending); pending = setTimeout(load, 500); });
   document.getElementById("reset").onclick = async () => {
     if (!confirm("Delete all call data?")) return;
     await ANAA.post("/api/reset", {});

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ANAA — Caller (Prototype)</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/css/app.css">
 </head>
 <body>
@@ -24,7 +26,7 @@
       <a href="/console">Console</a><a href="/caller" class="active">Caller</a><a href="/log">Log</a>
     </div>
   </header>
-  <div class="callbar"><span>📞 Caller page — browser voice, no phone line connected</span><span class="cbtimer" id="timer">00:00</span></div>
+  <div class="callbar"><span>Caller page · browser voice, no phone line connected</span><span class="cbtimer" id="timer">00:00</span></div>
 
   <div class="caller-wrap">
     <div class="card">
@@ -34,13 +36,13 @@
       <div class="tiny" id="ask" style="margin-top:4px"></div>
       <div class="langbtns" id="langbtns"></div>
       <div style="text-align:center;margin:12px 0 8px">
-        <button class="mic" id="mic">🎤<br><span style="font-size:12px">Speak</span></button>
+        <button class="mic" id="mic">Speak</button>
       </div>
       <div class="tiny" id="mic-note"></div>
       <div class="tiny" style="margin-top:6px">Audio level <progress id="meter" class="progress" value="0" max="100"></progress></div>
       <div class="tiny" id="silent-note"></div>
       <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
-        <button class="btn" id="yes">✓ Yes, correct</button>
+        <button class="btn" id="yes">Yes, correct</button>
         <button class="btn" id="correct">No — correct it</button>
         <button class="btn" id="mute">Mute ANAA</button>
       </div>

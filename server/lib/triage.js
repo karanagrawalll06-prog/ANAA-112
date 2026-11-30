@@ -3,8 +3,9 @@ const fs = require("fs");
 const path = require("path");
 const RULES_PATH = path.join(__dirname, "..", "..", "rules", "triage.json");
 
+let RULES = null; // read once; triage.json is static at runtime
 function loadRules() {
-  return JSON.parse(fs.readFileSync(RULES_PATH, "utf8")).rules;
+  return RULES || (RULES = JSON.parse(fs.readFileSync(RULES_PATH, "utf8")).rules);
 }
 
 function evaluateTriage(facts) {

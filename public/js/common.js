@@ -14,15 +14,23 @@
     if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.error || ("Request failed: " + r.status)); }
     return r.json();
   }
-  function connect(handler) {
-    onState = handler;
+  let lastData = null;
+  let retryMs = 1000;
+  function open() {
     try {
       ws = new WebSocket(WS_URL);
-      ws.onmessage = (ev) => { try { handler(JSON.parse(ev.data)); } catch (e) {} };
-      ws.onclose = () => startPolling();
-      ws.onerror = () => { try { ws.close(); } catch (e) {} startPolling(); };
-    } catch (e) { startPolling(); }
-    // Safety net: poll every 5s too so two pages always converge.
+      ws.onopen = () => { retryMs = 1000; };
+      // Skip identical broadcasts: a full re-render costs more than a string compare.
+      ws.onmessage = (ev) => { if (ev.data === lastData) return; lastData = ev.data; try { onState(JSON.parse(ev.data)); } catch (e) {} };
+      // Reconnect with backoff; polling covers the gap meanwhile.
+      ws.onclose = () => { setTimeout(open, retryMs); retryMs = Math.min(retryMs * 2, 30000); };
+      ws.onerror = () => { try { ws.close(); } catch (e) {} };
+    } catch (e) { /* polling still runs */ }
+  }
+  function connect(handler) {
+    onState = handler;
+    open();
+    // Safety net: poll every 5s while the socket is down so two pages always converge.
     startPolling();
   }
   function startPolling() {
